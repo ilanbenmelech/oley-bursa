@@ -1,0 +1,30 @@
+# next.js
+/.next/
+/out/
+
+# dependencies
+/node_modules
+
+# production
+/build
+
+# env
+.env
+.env.local
+.env*.local
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# vitest
+/coverage
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# supabase CLI local state (local Docker stack)
+supabase/.temp
+supabase/.branches
