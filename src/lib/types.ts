@@ -21,8 +21,15 @@ export interface EventSummaryCounts {
   undecided: number;
 }
 
+export interface AttendingNameEntry {
+  name: string;
+  men: number;
+  women: number;
+  children: number;
+}
+
 export interface EventResponseNames {
-  attending: string[];
+  attending: AttendingNameEntry[];
   notAttending: string[];
   undecided: string[];
 }

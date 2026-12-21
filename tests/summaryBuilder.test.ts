@@ -37,7 +37,10 @@ describe("buildSummaryAndNames", () => {
       { status: "undecided" as const, displayName: "נעמי" },
     ];
     const { namesByStatus } = buildSummaryAndNames(rows);
-    expect(namesByStatus.attending).toEqual(["דני", "רות"]);
+    expect(namesByStatus.attending).toEqual([
+      { name: "דני", men: 1, women: 0, children: 2 },
+      { name: "רות", men: 0, women: 1, children: 0 },
+    ]);
     expect(namesByStatus.undecided).toEqual(["נעמי"]);
   });
 

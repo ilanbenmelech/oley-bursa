@@ -1,4 +1,9 @@
-import type { EventResponseNames, EventSummaryCounts, ResponseStatus } from "@/lib/types";
+import type {
+  AttendingNameEntry,
+  EventResponseNames,
+  EventSummaryCounts,
+  ResponseStatus,
+} from "@/lib/types";
 
 export interface ResponseLike {
   status: ResponseStatus;
@@ -20,6 +25,11 @@ export function hasMinyan(menCount: number): boolean {
 
 export function sortHebrewNames(names: string[]): string[] {
   return [...names].sort((a, b) => hebrewCollator.compare(a, b));
+}
+
+/** כמו sortHebrewNames אבל עבור רשימת "אגיע" שכוללת גם את פירוט הכמויות לכל שם. */
+function sortAttendingEntries(entries: AttendingNameEntry[]): AttendingNameEntry[] {
+  return [...entries].sort((a, b) => hebrewCollator.compare(a.name, b.name));
 }
 
 /**
@@ -48,7 +58,14 @@ export function buildSummaryAndNames(rows: ResponseLike[]): {
       summary.attendingMen += row.men ?? 0;
       summary.attendingWomen += row.women ?? 0;
       summary.attendingChildren += row.children ?? 0;
-      if (row.displayName) names.attending.push(row.displayName);
+      if (row.displayName) {
+        names.attending.push({
+          name: row.displayName,
+          men: row.men ?? 0,
+          women: row.women ?? 0,
+          children: row.children ?? 0,
+        });
+      }
     } else if (row.status === "not_attending") {
       summary.notAttending += 1;
       if (row.displayName) names.notAttending.push(row.displayName);
@@ -61,7 +78,7 @@ export function buildSummaryAndNames(rows: ResponseLike[]): {
   return {
     summary,
     namesByStatus: {
-      attending: sortHebrewNames(names.attending),
+      attending: sortAttendingEntries(names.attending),
       notAttending: sortHebrewNames(names.notAttending),
       undecided: sortHebrewNames(names.undecided),
     },

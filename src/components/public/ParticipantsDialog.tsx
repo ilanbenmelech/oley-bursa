@@ -76,7 +76,9 @@ export function ParticipantsDialog({
             <NameGroup
               title="אגיע"
               colorClass="text-attend"
-              names={namesByStatus.attending}
+              names={namesByStatus.attending.map(
+                (entry) => `${entry.name} (${entry.men}, ${entry.women}, ${entry.children})`
+              )}
             />
             <NameGroup
               title="לא אגיע"
