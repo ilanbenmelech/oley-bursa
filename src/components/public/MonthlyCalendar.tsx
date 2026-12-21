@@ -152,7 +152,7 @@ export function MonthlyCalendar({ events, onSelectEvent }: MonthlyCalendarProps)
                   {cell.holidayNames.map((name) => (
                     <span
                       key={name}
-                      className="line-clamp-2 w-full text-center text-[9px] font-medium leading-tight text-amber-700 sm:text-[10px]"
+                      className="w-full text-center text-[9px] font-medium leading-tight text-amber-700 sm:text-[10px]"
                     >
                       {name}
                     </span>
@@ -161,7 +161,7 @@ export function MonthlyCalendar({ events, onSelectEvent }: MonthlyCalendarProps)
               )}
 
               {cell.parshaName && (
-                <span className="mt-0.5 line-clamp-1 w-full text-center text-[9px] font-medium leading-tight text-indigo-700 sm:text-[10px]">
+                <span className="mt-0.5 w-full text-center text-[9px] font-medium leading-tight text-indigo-700 sm:text-[10px]">
                   {cell.parshaName}
                 </span>
               )}
@@ -174,7 +174,7 @@ export function MonthlyCalendar({ events, onSelectEvent }: MonthlyCalendarProps)
                     onClick={() => onSelectEvent(event.id)}
                     title={event.title}
                     className={clsx(
-                      "line-clamp-2 w-full rounded px-1 py-0.5 text-start text-[9px] font-medium leading-tight sm:text-[10px]",
+                      "w-full rounded px-1 py-0.5 text-start text-[9px] font-medium leading-tight sm:text-[10px]",
                       event.isOpen
                         ? "bg-brand-100 text-brand-700 hover:bg-brand-500 hover:text-white"
                         : "bg-slate-200 text-slate-600 hover:bg-slate-300"
