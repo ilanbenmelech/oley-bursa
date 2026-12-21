@@ -17,6 +17,7 @@ import {
 import { NameSelector, type ParticipantOption } from "@/components/public/NameSelector";
 import { ActiveParticipantBanner } from "@/components/public/ActiveParticipantBanner";
 import { EventList, type EventResponseState } from "@/components/public/EventList";
+import { MonthlyCalendar } from "@/components/public/MonthlyCalendar";
 import { PrivacyNotice } from "@/components/public/PrivacyNotice";
 import { Toast, type ToastMessage } from "@/components/ui/Toast";
 
@@ -41,6 +42,7 @@ export default function PublicRegistrationPage() {
   const [savingEventId, setSavingEventId] = useState<string | null>(null);
   const [toast, setToast] = useState<ToastMessage | null>(null);
   const [nameSelectorKey, setNameSelectorKey] = useState(0);
+  const [highlightedEventId, setHighlightedEventId] = useState<string | null>(null);
   const nameSelectorSectionRef = useRef<HTMLDivElement>(null);
 
   const showToast = useCallback((kind: ToastMessage["kind"], text: string) => {
@@ -49,6 +51,16 @@ export default function PublicRegistrationPage() {
   }, []);
 
   const dismissToast = useCallback(() => setToast(null), []);
+
+  const handleSelectEventFromCalendar = useCallback((eventId: string) => {
+    const el = document.getElementById(`event-${eventId}`);
+    if (!el) return;
+    el.scrollIntoView({ behavior: "smooth", block: "center" });
+    setHighlightedEventId(eventId);
+    window.setTimeout(() => {
+      setHighlightedEventId((current) => (current === eventId ? null : current));
+    }, 2200);
+  }, []);
 
   const loadResponsesFor = useCallback(async (participantId: string) => {
     try {
@@ -360,11 +372,14 @@ export default function PublicRegistrationPage() {
             />
           )}
 
+          <MonthlyCalendar events={events} onSelectEvent={handleSelectEventFromCalendar} />
+
           <EventList
             events={events}
             responsesByEvent={responsesByEvent}
             canRespond={activeParticipant !== null}
             savingEventId={savingEventId}
+            highlightedEventId={highlightedEventId}
             onSelectStatus={handleSelectStatus}
             onChangeCounts={handleChangeCounts}
             onSetDefault={handleSetDefault}

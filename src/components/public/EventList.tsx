@@ -20,6 +20,7 @@ interface EventListProps {
   responsesByEvent: Map<string, EventResponseState>;
   canRespond: boolean;
   savingEventId: string | null;
+  highlightedEventId?: string | null;
   onSelectStatus: (eventId: string, status: ResponseStatus) => void;
   onChangeCounts: (eventId: string, counts: AttendanceCounts) => void;
   onSetDefault: (eventId: string) => void;
@@ -30,6 +31,7 @@ export function EventList({
   responsesByEvent,
   canRespond,
   savingEventId,
+  highlightedEventId = null,
   onSelectStatus,
   onChangeCounts,
   onSetDefault,
@@ -54,6 +56,7 @@ export function EventList({
             currentCounts={response?.counts ?? DEFAULT_COUNTS}
             canRespond={canRespond}
             savingStatus={savingEventId === event.id ? (response?.status ?? null) : null}
+            isHighlighted={highlightedEventId === event.id}
             onSelectStatus={onSelectStatus}
             onChangeCounts={onChangeCounts}
             onSetDefault={onSetDefault}

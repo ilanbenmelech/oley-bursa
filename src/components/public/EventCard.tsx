@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import clsx from "clsx";
 import type { AttendanceCounts, PublicEvent, ResponseStatus } from "@/lib/types";
 import { formatEventDateTime } from "@/lib/dateFormat";
 import { StatusButtonGroup } from "./StatusButtonGroup";
@@ -14,6 +15,7 @@ interface EventCardProps {
   currentCounts: AttendanceCounts;
   canRespond: boolean;
   savingStatus: ResponseStatus | null;
+  isHighlighted?: boolean;
   onSelectStatus: (eventId: string, status: ResponseStatus) => void;
   onChangeCounts: (eventId: string, counts: AttendanceCounts) => void;
   onSetDefault: (eventId: string) => void;
@@ -30,6 +32,7 @@ export function EventCard({
   currentCounts,
   canRespond,
   savingStatus,
+  isHighlighted = false,
   onSelectStatus,
   onChangeCounts,
   onSetDefault,
@@ -39,7 +42,15 @@ export function EventCard({
   const isDisabled = !canRespond || !event.isOpen;
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-5">
+    <div
+      id={`event-${event.id}`}
+      className={clsx(
+        "rounded-2xl border bg-white p-4 shadow-sm transition-shadow sm:p-5",
+        isHighlighted
+          ? "border-brand-600 ring-2 ring-brand-500 ring-offset-2"
+          : "border-slate-200"
+      )}
+    >
       <h2 className="text-[22px] font-extrabold leading-tight text-slate-900 sm:text-[26px]">
         {event.title}
       </h2>
