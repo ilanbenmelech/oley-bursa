@@ -4,6 +4,7 @@ import { useState } from "react";
 import * as Dialog from "@radix-ui/react-dialog";
 import type { AdminEventListItem } from "@/lib/types";
 import type { EventFormInput } from "@/lib/adminApiClient";
+import { formatEventDateTime } from "@/lib/dateFormat";
 
 interface EventFormProps {
   open: boolean;
@@ -83,6 +84,11 @@ export function EventForm({
                   onChange={(e) => setEventDate(e.target.value)}
                   className="mt-1 w-full rounded-lg border-2 border-slate-300 px-3 py-2 text-base"
                 />
+                {eventDate && (
+                  <span className="mt-1 block text-xs font-normal text-slate-500">
+                    {formatEventDateTime(eventDate, null)}
+                  </span>
+                )}
               </label>
               <label className="text-sm font-medium text-slate-700">
                 שעת התחלה

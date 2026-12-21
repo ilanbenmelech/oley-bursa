@@ -32,3 +32,26 @@ export function getParshaName(date: Date): string | null {
   if (result.chag) return null;
   return new ParshaEvent(result).render("he-x-NoNikud");
 }
+
+/**
+ * תאריך עברי מלא וקריא (יום + חודש + שנה בגימטריה, בלי ניקוד) לתצוגה
+ * עצמאית (לא בתוך לוח חודשי עם כותרת שנה משותפת). לדוגמה: "ט״ו טבת תשפ״ז".
+ */
+export function formatHebrewDateFull(date: Date): string {
+  const hd = new HDate(date);
+  return hd.renderGematriya(true, false);
+}
+
+/**
+ * תווית משולבת של פרשת השבוע וחג/מועד עבור תאריך נתון (מחוברים ב-" / ",
+ * הפרשה ראשונה אם יש): בשבת שחל בה גם חג שלא דוחה את קריאת הפרשה (למשל
+ * שבת חנוכה או שבת ראש חודש) מוצגים שניהם יחד; בשבת עם קריאה מיוחדת של חג
+ * (כגון סוכות/פסח/שבועות שחלים בשבת) מוצג רק החג, כי הפרשה הרגילה נדחית
+ * (ראו getParshaName); בימי חול עם חג/מועד מוצג רק החג; בכל יום אחר null.
+ */
+export function getParshaOrHolidayLabel(date: Date): string | null {
+  const parsha = getParshaName(date);
+  const holidays = getHolidayNames(date);
+  const parts = [...(parsha ? [parsha] : []), ...holidays];
+  return parts.length > 0 ? parts.join(" / ") : null;
+}
